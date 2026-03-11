@@ -1,26 +1,61 @@
-
 <!DOCTYPE html>
 <html>
 <head>
 <title>Generador de Nombres</title>
 </head>
+
 <body style="font-family:Arial;text-align:center;margin-top:50px;">
 
 <h1>Generador de nombres para negocios</h1>
+
+<select id="categoria">
+<option value="tech">Tecnología</option>
+<option value="comida">Comida</option>
+<option value="belleza">Belleza</option>
+</select>
+
+<br><br>
 
 <button onclick="generar()">Generar nombre</button>
 
 <h2 id="nombre"></h2>
 
 <script>
-const palabras1 = ["Nova","Smart","Eco","Ultra","Next","Prime"];
-const palabras2 = ["Tech","Market","Solutions","Hub","Studio","Lab"];
+
+const tech1 = ["Nova","Smart","Ultra","Next","Prime"];
+const tech2 = ["Tech","Solutions","Hub","Lab","Systems"];
+
+const comida1 = ["Sabor","Delicia","Casa","Rico","Buen"];
+const comida2 = ["Cocina","Restaurante","Sabor","Bistro","Comida"];
+
+const belleza1 = ["Bella","Glow","Divina","Estilo","Luna"];
+const belleza2 = ["Beauty","Salon","Studio","Spa","Look"];
 
 function generar(){
-let p1 = palabras1[Math.floor(Math.random()*palabras1.length)];
-let p2 = palabras2[Math.floor(Math.random()*palabras2.length)];
-document.getElementById("nombre").innerText = p1 + " " + p2;
+
+let categoria = document.getElementById("categoria").value;
+let p1;
+let p2;
+
+if(categoria=="tech"){
+p1 = tech1[Math.floor(Math.random()*tech1.length)];
+p2 = tech2[Math.floor(Math.random()*tech2.length)];
 }
+
+if(categoria=="comida"){
+p1 = comida1[Math.floor(Math.random()*comida1.length)];
+p2 = comida2[Math.floor(Math.random()*comida2.length)];
+}
+
+if(categoria=="belleza"){
+p1 = belleza1[Math.floor(Math.random()*belleza1.length)];
+p2 = belleza2[Math.floor(Math.random()*belleza2.length)];
+}
+
+document.getElementById("nombre").innerText = p1 + " " + p2;
+
+}
+
 </script>
 
 </body>
