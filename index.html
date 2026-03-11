@@ -1,0 +1,28 @@
+# generador-nombres
+28Pro
+<!DOCTYPE html>
+<html>
+<head>
+<title>Generador de Nombres</title>
+</head>
+<body style="font-family:Arial;text-align:center;margin-top:50px;">
+
+<h1>Generador de nombres para negocios</h1>
+
+<button onclick="generar()">Generar nombre</button>
+
+<h2 id="nombre"></h2>
+
+<script>
+const palabras1 = ["Nova","Smart","Eco","Ultra","Next","Prime"];
+const palabras2 = ["Tech","Market","Solutions","Hub","Studio","Lab"];
+
+function generar(){
+let p1 = palabras1[Math.floor(Math.random()*palabras1.length)];
+let p2 = palabras2[Math.floor(Math.random()*palabras2.length)];
+document.getElementById("nombre").innerText = p1 + " " + p2;
+}
+</script>
+
+</body>
+</html>
